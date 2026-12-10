@@ -1,3 +1,11 @@
+-------------------------------------------------------------------
+-- Caitlin Parsons
+-- 2794766
+-- Computer Hardware and Digital Design FPGA programming
+-- Combinational 32 bit Arithmetic Logic Unit
+-------------------------------------------------------------------
+
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -29,9 +37,9 @@ begin
             when "1011" => -- 11
                 result <= num1 xor num2;
             when "1010" => -- 10
-                result <= shift_right(num1, 1);
+                result <= shift_right(num1, 1); --arithmetic shift right
             when "1110" => -- 14
-                result <= SIGNED(shift_right(UNSIGNED(num1), 1));
+                result <= SIGNED(shift_right(UNSIGNED(num1), 1)); -- logicalshift right
             when others =>
                 result <= (others => '0');
         end case;
