@@ -3,10 +3,10 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity alu is
-    Port ( num1   : in  SIGNED (7 downto 0);
-           num2   : in  SIGNED (7 downto 0);
+    Port ( num1   : in  SIGNED (31 downto 0);
+           num2   : in  SIGNED (31 downto 0);
            opcode : in  UNSIGNED (3 downto 0);
-           result : out SIGNED (7 downto 0));
+           result : out SIGNED (31 downto 0));
 end alu;
 
 architecture Behavioral of alu is
