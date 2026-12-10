@@ -18,10 +18,10 @@ end micro;
  
 architecture Behavioral of micro is 
   signal display : std_logic_vector(31 downto 0) := (others => '0');
-  signal rom_data1, rom_data2 : SIGNED (7 DOWNTO 0);
-  signal result : SIGNED (7 DOWNTO 0);
+    signal rom_data1, rom_data2 : SIGNED (31 DOWNTO 0);
+    signal result : SIGNED (31 DOWNTO 0);
 begin 
-  -- Echo all 16 instruction switches on the LEDs
+
   LEDS <= SWITCHES;
 
   -- Instantiate the dual-read, single-write Data Memory
@@ -36,7 +36,7 @@ begin
       data3    => result
     );
 
-  -- Instantiate your 8-bit ALU from Lab 3
+
   u_alu : ENTITY work.alu
     PORT MAP (
       num1   => rom_data1,
@@ -46,12 +46,11 @@ begin
     );
 
   -- 7-Segment Display Layout:
-  -- [Digits 7-6: opcode] [Digits 5-4: result] [Digits 3-2: data1] [Digits 1-0: data2]
-  display(31 DOWNTO 28) <= "0000";
-  display(27 DOWNTO 24) <= SWITCHES(15 DOWNTO 12);
-  display(23 DOWNTO 16) <= STD_LOGIC_VECTOR(result);
-  display(15 DOWNTO 8)  <= STD_LOGIC_VECTOR(rom_data1);
-  display(7 DOWNTO 0)   <= STD_LOGIC_VECTOR(rom_data2);
+    display(31 DOWNTO 28) <= "0000";
+    display(27 DOWNTO 24) <= SWITCHES(15 DOWNTO 12);
+    display(23 DOWNTO 16) <= STD_LOGIC_VECTOR(result(7 DOWNTO 0));
+    display(15 DOWNTO 8)  <= STD_LOGIC_VECTOR(rom_data1(7 DOWNTO 0));
+    display(7 DOWNTO 0)   <= STD_LOGIC_VECTOR(rom_data2(7 DOWNTO 0));
 
   display_driver : entity work.drive_display
     port map (
