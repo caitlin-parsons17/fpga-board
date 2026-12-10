@@ -1,6 +1,10 @@
 ----------------------------------------------------------------------------------
+-- Caitlin Parsons
+-- 2794766
+-- Computer Hardware and Digital Design FPGA programming
 -- Driver for 7 segment display
 ----------------------------------------------------------------------------------
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -18,7 +22,7 @@ architecture Behavioral of drive_display is
   signal slice: std_logic_vector(3 downto 0);
   SIGNAL count: unsigned(19 downto 0):=(OTHERS=>'0') ;
   signal switch_digit: std_logic;
-  signal digit_period: unsigned(19 downto 0):=X"186A0";  -- How many clock cycles before we switch digit? 100,000 = 1ms
+  signal digit_period: unsigned(19 downto 0):=X"186A0"; -- X"186A0" = 100,000 cycles = 1ms at 100mhz
 begin 
 
   -- Display one hex digit for 1 ms, then move to next digit
