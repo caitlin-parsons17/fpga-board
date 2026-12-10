@@ -8,19 +8,19 @@ ENTITY rom IS
     address1 : IN  UNSIGNED (3 DOWNTO 0);
     address2 : IN  UNSIGNED (3 DOWNTO 0);
     address3 : IN  UNSIGNED (3 DOWNTO 0);
-    data1    : OUT SIGNED (7 DOWNTO 0);
-    data2    : OUT SIGNED (7 DOWNTO 0);
-    data3    : IN  SIGNED (7 DOWNTO 0)
+    data1    : OUT SIGNED (31 DOWNTO 0);
+    data2    : OUT SIGNED (31 DOWNTO 0);
+    data3    : IN  SIGNED (31 DOWNTO 0)
   );
 END ENTITY rom;
 
 ARCHITECTURE behavioral OF rom IS
-  TYPE mem_array IS ARRAY (0 TO 15) OF SIGNED (7 DOWNTO 0);
+  TYPE mem_array IS ARRAY (0 TO 15) OF SIGNED (31 DOWNTO 0);
   SIGNAL mem_data : mem_array := (
-    X"00", X"13", X"11", X"ED", -- Locations 0 to 3
-    X"06", X"E8", X"06", X"13", -- Locations 4 to 7
-    X"1B", X"00", X"00", X"00", -- Locations 8 to 11
-    X"00", X"00", X"00", X"00"  -- Locations 12 to 15
+    TO_SIGNED(0, 32),     TO_SIGNED(1900, 32),  TO_SIGNED(1700, 32),  TO_SIGNED(-1900, 32), -- Loc 0 to 3
+    TO_SIGNED(600, 32),   TO_SIGNED(-2400, 32), TO_SIGNED(600, 32),   TO_SIGNED(1900, 32),  -- Loc 4 to 7
+    TO_SIGNED(2700, 32),  TO_SIGNED(0, 32),     TO_SIGNED(0, 32),     TO_SIGNED(0, 32),     -- Loc 8 to 11
+    TO_SIGNED(0, 32),     TO_SIGNED(0, 32),     TO_SIGNED(0, 32),     TO_SIGNED(0, 32)      -- Loc 12 to 15
   );
 BEGIN
 
